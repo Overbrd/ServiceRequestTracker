@@ -1,0 +1,44 @@
+@page
+@model ServiceRequestTracker.Pages.IndexModel
+
+<h1>Service Request Tracker</h1>
+
+<h2>Submit a request</h2>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <label asp-for="NewRequest.Title"></label>
+    <input asp-for="NewRequest.Title" />
+    <span asp-validation-for="NewRequest.Title"></span>
+
+    <label asp-for="NewRequest.Description"></label>
+    <textarea asp-for="NewRequest.Description"></textarea>
+    <span asp-validation-for="NewRequest.Description"></span>
+
+    <label asp-for="NewRequest.RequestedBy"></label>
+    <input asp-for="NewRequest.RequestedBy" />
+    <span asp-validation-for="NewRequest.RequestedBy"></span>
+
+    <button type="submit">Create request</button>
+</form>
+
+<h2>Requests</h2>
+
+@if (Model.Requests.Count == 0)
+{
+    <p>No requests yet.</p>
+}
+else
+{
+    @foreach (var request in Model.Requests)
+    {
+        <article>
+            <h3>@request.Title</h3>
+            <p>@request.Description</p>
+            <p>Requested by: @request.RequestedBy</p>
+            <p>Status: @request.Status</p>
+            <small>Created: @request.CreatedAtUtc.ToLocalTime()</small>
+        </article>
+    }
+}
